@@ -193,7 +193,7 @@ Exemplo de resposta:
       "year": 2026,
       "month": 7,
       "categoryFilter": "RESTAURANT",
-      "expenses": [ … ],
+      "expenses": [],
       "totalAmount": 45.90
     }
   ]
