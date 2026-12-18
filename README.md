@@ -50,7 +50,7 @@ infrastructure/   → JPA, Spring AI (parser, interpreter, tools, Whisper, TTS)
 ## Pré-requisitos
 
 - Java 21
-- Docker (PostgreSQL)
+- Docker (PostgreSQL em execução local e Testcontainers nos testes)
 - Chave da API OpenAI (`OPENAI_API_KEY`)
 
 ---
@@ -104,7 +104,11 @@ URL base padrão: `http://localhost:8080`
 .\mvnw.cmd test
 ```
 
-Testes de integração com OpenAI (`*IT.java` com `@EnabledIfEnvironmentVariable`) só rodam se `OPENAI_API_KEY` estiver definida no ambiente.
+Os testes que acessam banco de dados sobem um **PostgreSQL 16 real via Testcontainers**, com a mesma imagem (`postgres:16-alpine`) e o mesmo dialeto do ambiente de produção — não há mais banco em memória (H2). Por isso o **Docker precisa estar em execução** ao rodar os testes: o Testcontainers cria um container descartável e o destrói ao final.
+
+- `*Test.java` (ex.: `ExpenseRepositoryTest`) rodam com `.\mvnw.cmd test`.
+- `*IT.java` (testes de integração) podem ser executados pela IDE ou com `.\mvnw.cmd verify` quando o plugin Failsafe estiver configurado — a configuração do Failsafe é entregue junto com a pipeline de CI.
+- Testes de integração com OpenAI (`*IT.java` com `@EnabledIfEnvironmentVariable`) só rodam se `OPENAI_API_KEY` estiver definida no ambiente.
 
 ---
 
@@ -189,7 +193,7 @@ Exemplo de resposta:
       "year": 2026,
       "month": 7,
       "categoryFilter": "RESTAURANT",
-      "expenses": [ … ],
+      "expenses": [],
       "totalAmount": 45.90
     }
   ]
