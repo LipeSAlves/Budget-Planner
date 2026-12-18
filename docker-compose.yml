@@ -1,5 +1,3 @@
-
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -16,8 +14,40 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
     volumes:
       - budget_planner_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: budget-planner-api
+
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      # Dentro da rede do Docker, o banco é acessado pelo nome do serviço
+      # ("postgres") na porta interna 5432 — e não por localhost:5434.
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   budget_planner_data:

@@ -1,0 +1,25 @@
+# Artefatos de build locais
+target/
+*.iml
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+
+# Controle de versão e documentação
+.git/
+.gitignore
+.gitattributes
+README.md
+
+# Segredos e configurações locais (injetados via variáveis de ambiente)
+.env
+.env.*
+!.env.example
+
+# Outros
+docker-compose.yml
+Dockerfile
+.dockerignore
+HELP.md

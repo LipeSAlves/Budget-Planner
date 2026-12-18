@@ -107,7 +107,7 @@ URL base padrão: `http://localhost:8080`
 Os testes que acessam banco de dados sobem um **PostgreSQL 16 real via Testcontainers**, com a mesma imagem (`postgres:16-alpine`) e o mesmo dialeto do ambiente de produção — não há mais banco em memória (H2). Por isso o **Docker precisa estar em execução** ao rodar os testes: o Testcontainers cria um container descartável e o destrói ao final.
 
 - `*Test.java` (ex.: `ExpenseRepositoryTest`) rodam com `.\mvnw.cmd test`.
-- `*IT.java` (testes de integração) podem ser executados pela IDE ou com `.\mvnw.cmd verify` quando o plugin Failsafe estiver configurado — a configuração do Failsafe é entregue junto com a pipeline de CI.
+- `*IT.java` (testes de integração) rodam com `.\mvnw.cmd verify` (plugin Failsafe configurado no `pom.xml`), tanto localmente quanto na pipeline de CI (GitHub Actions).
 - Testes de integração com OpenAI (`*IT.java` com `@EnabledIfEnvironmentVariable`) só rodam se `OPENAI_API_KEY` estiver definida no ambiente.
 
 ---

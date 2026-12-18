@@ -1,0 +1,26 @@
+name: Docker
+
+on:
+  pull_request:
+    branches: [developer, main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - docker-compose.yml
+      - pom.xml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar build da imagem
+        run: docker build -t budget-planner:ci .
